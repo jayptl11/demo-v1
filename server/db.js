@@ -1,12 +1,19 @@
 import { neon } from '@neondatabase/serverless';
-import { createDemoDatabase } from './demo-db.js';
 import defaults from '../site-defaults.js';
 import { pageVisibilityDefaults, serviceVideos } from '../site-model.js';
 
 let client;
 export const optionalSections = ['pageVisibility', 'pageBlocks', 'videos', 'customServices'];
+export function configureLocalDemo(connection) {
+  if (process.env.VERCEL || process.env.DEMO_MODE !== '1') throw new Error('Database cục bộ chỉ dùng cho chế độ demo local/Cloud.');
+  client = connection;
+}
 export function db() {
-  if (process.env.DEMO_MODE === '1') return client ??= createDemoDatabase();
+  if (process.env.DEMO_MODE === '1') {
+    if (process.env.VERCEL) throw new Error('Vercel cần Neon riêng, không dùng database cục bộ.');
+    if (!client) throw new Error('Khởi động bản mẫu bằng npm run demo.');
+    return client;
+  }
   if (!process.env.DATABASE_URL) throw new Error('Missing DATABASE_URL');
   client ??= neon(process.env.DATABASE_URL);
   return client;

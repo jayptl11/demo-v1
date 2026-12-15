@@ -9,4 +9,7 @@ process.env.ADMIN_PASSWORD_HASH = salt + ':' + scryptSync('demo12345678', salt, 
 for (const name of ['DATABASE_URL', 'BLOB_READ_WRITE_TOKEN', 'RESEND_API_KEY', 'RESEND_FROM_EMAIL', 'VERCEL', 'VERCEL_ENV']) delete process.env[name];
 console.log('Tài khoản bản mẫu: admin / demo12345678');
 console.log('Dữ liệu giả lưu tại .demo/ — không gửi email thật.');
+const { createDemoDatabase } = await import('../server/demo-db.js');
+const { configureLocalDemo } = await import('../server/db.js');
+configureLocalDemo(createDemoDatabase());
 await import('./dev.mjs');

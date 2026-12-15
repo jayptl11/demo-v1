@@ -44,6 +44,10 @@ Cloud có thể chạy bản demo cục bộ trong môi trường của nó, kh�
 
 ## Khi muốn đưa bản mẫu lên Vercel
 
-Chế độ dữ liệu cục bộ phục vụ máy cá nhân/Codex Cloud. Để admin và khách dùng chung dữ liệu trên Vercel, nối **Neon riêng của bản mẫu**, đặt `DATABASE_URL`, cấu hình tài khoản admin riêng và chạy `npm run db:init` theo `.env.example`. Khi deploy Vercel không bật `DEMO_MODE=1`. Blob/Resend chỉ cần cấu hình nếu muốn dùng các dịch vụ đó trên bản deploy.
+Xem hướng dẫn từng bước trên trình duyệt tại [HUONG-DAN-VERCEL.md](HUONG-DAN-VERCEL.md).
+
+Repo đã cấu hình `npm ci`, `npm run build:vercel`, đầu ra `dist` và Node.js 22.x. Build Vercel kiểm tra ba biến bắt buộc, tự tạo schema và dữ liệu giả còn thiếu trong **Neon riêng của bản mẫu**. Chạy lại không ghi đè các chỉnh sửa admin đã lưu. Không cần chạy lệnh khởi tạo database trên máy cá nhân.
+
+Ba biến bắt buộc: `DATABASE_URL`, `ADMIN_USERNAME`, `ADMIN_PASSWORD_HASH`. `.env.example` có sẵn username và hash của tài khoản mẫu `admin / demo12345678` để dùng cho lớp học. Trên Vercel không bật `DEMO_MODE=1`: database cục bộ chỉ phục vụ máy cá nhân/Codex Cloud. Blob/Resend chỉ cần cấu hình khi muốn tải ảnh mới/gửi email thật trên bản deploy; ảnh SVG mẫu và form lưu vào admin không cần hai dịch vụ này.
 
 Không dùng thông tin kết nối của website thật làm môi trường học tập. Thư mục này không gắn remote GitHub hoặc project Vercel cũ.
